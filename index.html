@@ -51,31 +51,56 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
+    .top-bar {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 800;
+    }
+
+    .date-display, .time-display {
+      font-size: 1.05rem;
+      color: var(--accent-blue);
+      letter-spacing: 0.5px;
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-blue);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.08);
+    }
+
     .converter-card {
       width: 100%;
       max-width: 520px;
       background: var(--card-bg);
       border: 1.5px solid var(--card-border);
       border-radius: 22px;
-      padding: 26px 22px;
+      padding: 24px 22px;
       box-shadow: var(--shadow);
       backdrop-filter: blur(12px);
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 10px;
-    }
-
-    .theme-btn-small {
-      background: #34495e;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
     }
 
     .header {
@@ -83,7 +108,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .logo {
@@ -129,12 +154,12 @@
     .currency-section {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
     .currency-group {
-      background: rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.12);
       padding: 12px;
       border-radius: 14px;
       border: 1px solid var(--input-border);
@@ -171,7 +196,7 @@
     .swap-container {
       display: flex;
       justify-content: center;
-      margin: -5px 0;
+      margin: -6px 0;
       z-index: 1;
     }
 
@@ -182,12 +207,12 @@
       border: 2px solid var(--card-bg);
       background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
 
     .result-box {
@@ -196,7 +221,7 @@
       border-radius: 16px;
       padding: 18px;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .result-main {
@@ -215,7 +240,12 @@
       display: flex;
       gap: 10px;
       align-items: center;
-      margin-top: 10px;
+      margin-top: 12px;
+    }
+
+    .lang-controls label {
+      margin-bottom: 0;
+      white-space: nowrap;
     }
 
     .lang-select {
@@ -225,7 +255,7 @@
     }
 
     .words-box {
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.15);
       border: 1px dashed var(--accent-blue);
       border-radius: 10px;
       padding: 12px;
@@ -244,9 +274,8 @@
 
     .btn-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 15px;
+      grid-template-columns: 1fr;
+      margin-top: 10px;
     }
 
     .action-btn {
@@ -263,12 +292,13 @@
       gap: 8px;
     }
 
-    .btn-pdf { background: linear-gradient(135deg, #ff4757, #ff6b81); }
-    .btn-print { background: linear-gradient(135deg, #00a8ff, #0097e6); }
+    .btn-pdf {
+      background: linear-gradient(135deg, #ff4757, #ff6b81);
+    }
 
     @media print {
       body { background: #fff !important; color: #000 !important; }
-      .btn-row, .swap-btn, .fav-btn, .theme-btn-small { display: none !important; }
+      .btn-row, .swap-btn, .fav-btn, .top-bar { display: none !important; }
       .converter-card { 
         box-shadow: none !important; 
         border: 2px solid #00a8ff !important; 
@@ -289,11 +319,13 @@
 </head>
 <body>
 
+  <div class="top-bar">
+    <span class="date-display" id="liveDate">--/--/----</span>
+    <span class="time-display" id="liveTime">--:--:--</span>
+    <button class="theme-btn" id="themeToggle" title="Switch Theme">☀️</button>
+  </div>
+
   <div class="converter-card" id="printableCard">
-    <div class="header-top">
-      <button class="theme-btn-small" id="themeToggle">🌓 Toggle Theme</button>
-    </div>
-    
     <div class="header">
       <img src="https://i.imgur.com/GLqbAYC.png" alt="DiGi Logo" class="logo" id="brandLogo" crossorigin="anonymous" />
       <h1>DiGi Money Converter</h1>
@@ -307,19 +339,19 @@
     <div class="currency-section">
       <div class="currency-group">
         <div class="currency-header">
-          <span class="currency-label">From Currency</span>
+          <span class="currency-label">From</span>
           <button class="fav-btn" id="favFromBtn">⭐ Star</button>
         </div>
         <select id="fromCurrency"></select>
       </div>
 
       <div class="swap-container">
-        <button class="swap-btn" id="swapBtn">⇄</button>
+        <button class="swap-btn" id="swapBtn" title="Swap Currencies">⇅</button>
       </div>
 
       <div class="currency-group">
         <div class="currency-header">
-          <span class="currency-label">To Currency</span>
+          <span class="currency-label">To</span>
           <button class="fav-btn" id="favToBtn">⭐ Star</button>
         </div>
         <select id="toCurrency"></select>
@@ -329,9 +361,9 @@
     <div class="result-box">
       <div class="result-main" id="resultMain">Loading...</div>
       <div class="result-rate" id="resultRate"></div>
-      
+
       <div class="lang-controls">
-        <label for="languageSelect">Text Language:</label>
+        <label for="languageSelect">Language:</label>
         <select class="lang-select" id="languageSelect">
           <option value="en-US" selected>English (Default)</option>
           <option value="ml">Malayalam (മലയാളം)</option>
@@ -340,13 +372,12 @@
           <option value="ar">Arabic (العربية)</option>
         </select>
       </div>
-      
+
       <div class="words-box" id="amountWordsBox" title="Click to copy amount in words">Loading text...</div>
     </div>
 
     <div class="btn-row">
       <button class="action-btn btn-pdf" id="pdfBtn">📄 Save PDF</button>
-      <button class="action-btn btn-print" id="printBtn">🖨️ Print</button>
     </div>
   </div>
   <script>
@@ -359,19 +390,16 @@
     const amountWordsBox = document.getElementById('amountWordsBox');
     const languageSelect = document.getElementById('languageSelect');
     const themeToggle = document.getElementById('themeToggle');
-    const favFromBtn = document.getElementById('favFromBtn');
-    const favToBtn = document.getElementById('favToBtn');
     const pdfBtn = document.getElementById('pdfBtn');
-    const printBtn = document.getElementById('printBtn');
 
     let ratesData = {};
     let lastRateText = '';
     let currentAmountWords = '';
-    let favorites = JSON.parse(localStorage.getItem('digi_favorites')) || ['INR', 'AED'];
+    let favorites = JSON.parse(localStorage.getItem('digi_favorites')) || ['SAR', 'INR'];
 
     const currencyNames = {
-      INR: "India (INR)", AED: "UAE (AED)", USD: "United States (USD)",
-      SAR: "Saudi Arabia (SAR)", QAR: "Qatar (QAR)", OMR: "Oman (OMR)",
+      SAR: "Saudi Arabia (SAR)", INR: "India (INR)", USD: "United States (USD)",
+      AED: "UAE (AED)", QAR: "Qatar (QAR)", OMR: "Oman (OMR)",
       KWD: "Kuwait (KWD)", BHD: "Bahrain (BHD)", EUR: "Eurozone (EUR)",
       GBP: "United Kingdom (GBP)", CAD: "Canada (CAD)", AUD: "Australia (AUD)"
     };
@@ -387,7 +415,7 @@
         tens: ['', '', 'ഇരുപത്', 'മുപ്പത്', 'നാല്പത്', 'അമ്പത്', 'അറുപത്', 'എഴുപത്', 'എൺപത്', 'തൊണ്ണൂറ്'],
         tensJoin: ['', '', 'ഇരുപത്തി', 'മുപ്പത്തി', 'നാല്പത്തി', 'അമ്പത്തി', 'അറുപത്തി', 'എഴുപത്തി', 'എൺപത്തി', 'തൊണ്ണൂറ്റി'],
         hundreds: ['', 'നൂറ്', 'ഇരുന്നൂറ്', 'മുന്നൂറ്', 'നാനൂറ്', 'അഞ്ഞൂറ്', 'അറുന്നൂറ്', 'എഴുന്നൂറ്', 'എണ്ണൂറ്', 'തൊള്ളായിരം'],
-        hundredsJoin: ['', 'നൂറ്റി', 'ഇരുന്നൂറ്റി', 'മുന്നൂറ്റി', 'നാനൂറ്റി', 'അഞ്ഞൂറ്റി', 'अറുന്നൂറ്റി', 'എഴുന്നൂറ്റി', 'എണ്ണൂറ്റി', 'തൊള്ളായിരത്തി'],
+        hundredsJoin: ['', 'നൂറ്റി', 'ഇരുന്നൂറ്റി', 'മുന്നൂറ്റി', 'നാനൂറ്റി', 'അഞ്ഞൂറ്റി', 'അറുന്നൂറ്റി', 'എഴുന്നൂറ്റി', 'എണ്ണൂറ്റി', 'തൊള്ളായിരത്തി'],
         hundred: 'നൂറ്', 
         scales: ['', 'ആയിരം', 'ലക്ഷം', 'കോടി'] 
       },
@@ -508,29 +536,17 @@
       });
     });
 
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
     function updateFavButtons() {
-      favFromBtn.classList.toggle('active', favorites.includes(fromEl.value));
-      favToBtn.classList.toggle('active', favorites.includes(toEl.value));
+      if (!fromEl.value || !toEl.value) return;
     }
-
-    function toggleFavorite(currencyCode) {
-      const index = favorites.indexOf(currencyCode);
-      if (index > -1) {
-        if (favorites.length > 1) favorites.splice(index, 1);
-      } else {
-        favorites.push(currencyCode);
-      }
-      localStorage.setItem('digi_favorites', JSON.stringify(favorites));
-      populateDropdowns();
-    }
-
-    favFromBtn.addEventListener('click', () => toggleFavorite(fromEl.value));
-    favToBtn.addEventListener('click', () => toggleFavorite(toEl.value));
-
-    themeToggle.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light-mode');
-      themeToggle.textContent = isLight ? '🌙 Dark' : '🌓 Light';
-    });
 
     async function loadCurrencies() {
       try {
@@ -544,29 +560,22 @@
     }
 
     function populateDropdowns() {
-      const currentFrom = fromEl.value || favorites[0] || 'INR';
-      const currentTo = toEl.value || favorites[1] || 'AED';
+      const currentFrom = fromEl.value || 'SAR';
+      const currentTo = toEl.value || 'INR';
 
       const allCodes = Object.keys(ratesData).sort();
-      const favList = allCodes.filter(code => favorites.includes(code));
-      const nonFavList = allCodes.filter(code => !favorites.includes(code));
-      const sortedCodes = [...favList, ...nonFavList];
-
       fromEl.innerHTML = '';
       toEl.innerHTML = '';
 
-      sortedCodes.forEach(code => {
+      allCodes.forEach(code => {
         const label = currencyNames[code] ? currencyNames[code] : code;
-        const isFav = favorites.includes(code);
-        const displayLabel = isFav ? `⭐ ${label}` : label;
-        fromEl.add(new Option(displayLabel, code));
-        toEl.add(new Option(displayLabel, code));
+        fromEl.add(new Option(label, code));
+        toEl.add(new Option(label, code));
       });
 
       if (fromEl.querySelector(`option[value="${currentFrom}"]`)) fromEl.value = currentFrom;
       if (toEl.querySelector(`option[value="${currentTo}"]`)) toEl.value = currentTo;
 
-      updateFavButtons();
       convertCurrency();
     }
 
@@ -575,7 +584,6 @@
       const from = fromEl.value;
       const to = toEl.value;
       const lang = languageSelect.value;
-      updateFavButtons();
 
       if (isNaN(val) || val < 0) {
         resultMainEl.textContent = '0.00 ' + to;
@@ -610,9 +618,8 @@
     pdfBtn.addEventListener('click', () => {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: 'mm', format: 'a5' });
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('en-GB');
-      const timeStr = now.toLocaleTimeString('en-US', { hour12: true });
+      const liveDateText = document.getElementById('liveDate').textContent;
+      const liveTimeText = document.getElementById('liveTime').textContent;
 
       doc.setFillColor(20, 28, 45);
       doc.rect(0, 0, 148, 50, 'F');
@@ -629,8 +636,8 @@
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(200, 200, 200);
-      doc.text(`Date: ${dateStr}`, 12, 42);
-      doc.text(`Time: ${timeStr}`, 100, 42);
+      doc.text(`Date: ${liveDateText}`, 12, 42);
+      doc.text(`Time: ${liveTimeText}`, 100, 42);
 
       doc.setDrawColor(0, 168, 255);
       doc.setLineWidth(0.5);
@@ -663,11 +670,8 @@
       doc.setFontSize(8);
       doc.text('Generated by DiGi Money Converter', 12, 134);
 
-      const safeDate = dateStr.replace(/\//g, '-');
-      doc.save(`DiGi_Receipt_${safeDate}.pdf`);
+      doc.save('DiGi_Conversion_Receipt.pdf');
     });
-
-    printBtn.addEventListener('click', () => { window.print(); });
 
     loadCurrencies();
   </script>
